@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: zoom 1s ease;
+}
+
+@keyframes zoom {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+h1 {
+  color: #e60073;
+  font-size: 32px;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4081;
+  color: white;
+}
+
+#noBtn {
+  background: #aaa;
+  color: white;
+  position: absolute;
+}
+
+/* Heart animation */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 4s linear;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Trishala 💖</h1>
+  <p>Will you be my Valentine? 💘</p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClick()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+  </div>
+</div>
+
+<!-- Sound -->
+<audio id="yesSound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClick() {
+  document.getElementById("yesSound").play();
+  createHearts();
+
+  const phone = "+9779805375352"; 
+  const message = encodeURIComponent(
+    "I said YES 💖😍 Happy Valentine’s Day 💐"
+  );
+
+  setTimeout(() => {
+    window.location.href = "https://wa.me/" + phone + "?text=" + message;
+  }, 1200);
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 150 - 75;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function createHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "-20px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
